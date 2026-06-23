@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS inventaris;
+USE inventaris;
+
+CREATE TABLE IF NOT EXISTS teams (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_team VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS peminjam (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(150) NOT NULL,
+    team_id INT NOT NULL,
+    role ENUM('leader', 'anggota') NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS barang (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama_barang VARCHAR(150) NOT NULL,
+    stok INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS peminjaman (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    peminjam_id INT NOT NULL,
+    pengembali_id INT NULL,
+    barang_id INT NOT NULL,
+    jumlah INT NOT NULL,
+    tanggal_pinjam DATE NOT NULL,
+    status ENUM('dipinjam', 'dikembalikan') DEFAULT 'dipinjam',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (peminjam_id) REFERENCES peminjam(id) ON DELETE CASCADE,
+    FOREIGN KEY (pengembali_id) REFERENCES peminjam(id) ON DELETE SET NULL,
+    FOREIGN KEY (barang_id) REFERENCES barang(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
